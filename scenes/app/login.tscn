@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cq6yqljy7h61m"]
+
+[ext_resource type="Script" uid="uid://cvvyqn25b6ia4" path="res://scripts/app/login.gd" id="1_login"]
+
+[node name="Login" type="Control" unique_id=1556145881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_login")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1141022265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=655387913]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1179854756]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Login"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1950805709]
+layout_mode = 2
+text = "Prototype login entry"
+horizontal_alignment = 1
+
+[node name="EnterLobbyButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=45502725]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Enter Lobby"
