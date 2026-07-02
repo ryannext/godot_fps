@@ -1,8 +1,44 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ccl7x38dd4llg"]
 
-[ext_resource type="Script" path="res://scripts/game/lobby.gd" id="1_lobby"]
+[ext_resource type="Script" uid="uid://cx4ykohdvgvnn" path="res://scripts/game/lobby.gd" id="1_lobby"]
+[ext_resource type="Texture2D" uid="uid://dlgufni4nq4wh" path="res://assets/texture/lobby/icon_coin.png" id="3_coin"]
+[ext_resource type="Texture2D" uid="uid://ck7ch6cv0pxyj" path="res://assets/texture/lobby/icon_gem.png" id="4_gem"]
+[ext_resource type="Texture2D" uid="uid://866refyr2pqd" path="res://assets/texture/lobby/icon_plus.png" id="6_plus"]
+[ext_resource type="Texture2D" uid="uid://1w6o5el0figd" path="res://assets/texture/lobby/button_mail.png" id="7_mail"]
+[ext_resource type="Texture2D" uid="uid://c7486je15ao00" path="res://assets/texture/lobby/button_gift.png" id="8_gift"]
+[ext_resource type="Texture2D" uid="uid://blkicg0tj2gbx" path="res://assets/texture/lobby/button_friends.png" id="9_friends"]
+[ext_resource type="Texture2D" uid="uid://chxfuvlcq0rin" path="res://assets/texture/lobby/button_settings.png" id="10_settings"]
+[ext_resource type="Texture2D" uid="uid://bk2mqmxd6yevm" path="res://assets/texture/lobby/avatar.png" id="12_avatar"]
 
-[node name="Lobby" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_info"]
+bg_color = Color(0.0235294, 0.0745098, 0.14902, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.196078, 0.352941, 0.568627, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.0156863, 0.0470588, 0.75)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_currency_pill"]
+bg_color = Color(0.0156863, 0.0588235, 0.133333, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.172549, 0.305882, 0.501961, 0.95)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 31
+corner_radius_bottom_left = 31
+shadow_color = Color(0, 0.0117647, 0.0392157, 0.7)
+shadow_size = 4
+
+[node name="Lobby" type="Control" unique_id=1618817179]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +47,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lobby")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="HeaderPreview" type="Control" parent="." unique_id=939823050]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 112.0
+grow_horizontal = 2
+
+[node name="HeaderBar" type="Control" parent="HeaderPreview" unique_id=1476849072]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,23 +65,224 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="LeftGroup" type="HBoxContainer" parent="HeaderPreview/HeaderBar" unique_id=149506127]
+custom_minimum_size = Vector2(768, 84)
+layout_mode = 1
+offset_right = 768.0
+offset_bottom = 84.0
+theme_override_constants/separation = 14
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="PlayerInfo" type="Control" parent="HeaderPreview/HeaderBar/LeftGroup" unique_id=1531421954]
+custom_minimum_size = Vector2(300, 84)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Lobby"
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Background" type="Panel" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo" unique_id=2145319320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_player_info")
+
+[node name="Avatar" type="TextureRect" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo" unique_id=538103664]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 72.0
+texture = ExtResource("12_avatar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerName" type="Label" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "PlayerOne"
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 39.0
+offset_right = 150.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.105882, 0.952941, 0.901961, 1)
+theme_override_font_sizes/font_size = 18
+text = "Lv. 23"
+vertical_alignment = 1
+
+[node name="ExpText" type="Label" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 41.0
+offset_right = 278.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.68, 0.76, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "3560 / 5800"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ProgressTrack" type="ColorRect" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 66.0
+offset_right = 278.0
+offset_bottom = 72.0
+color = Color(0.0509804, 0.121569, 0.219608, 0.92)
+
+[node name="ProgressFill" type="ColorRect" parent="HeaderPreview/HeaderBar/LeftGroup/PlayerInfo"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 66.0
+offset_right = 205.0
+offset_bottom = 72.0
+color = Color(0.105882, 0.952941, 0.901961, 1)
+
+[node name="CoinCurrency" type="Control" parent="HeaderPreview/HeaderBar/LeftGroup" unique_id=811435808]
+custom_minimum_size = Vector2(220, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Background" type="Panel" parent="HeaderPreview/HeaderBar/LeftGroup/CoinCurrency" unique_id=1056811486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_currency_pill")
+
+[node name="Icon" type="TextureRect" parent="HeaderPreview/HeaderBar/LeftGroup/CoinCurrency" unique_id=1144245901]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 11.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HeaderPreview/HeaderBar/LeftGroup/CoinCurrency" unique_id=462461271]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 17.0
+offset_right = 172.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "125,680"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="HintLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Plus" type="TextureRect" parent="HeaderPreview/HeaderBar/LeftGroup/CoinCurrency" unique_id=2089897308]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 16.0
+offset_right = 206.0
+offset_bottom = 46.0
+texture = ExtResource("6_plus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GemCurrency" type="Control" parent="HeaderPreview/HeaderBar/LeftGroup" unique_id=242579794]
+custom_minimum_size = Vector2(220, 62)
 layout_mode = 2
-text = "Prepare before entering gameplay"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="StartGameButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Background" type="Panel" parent="HeaderPreview/HeaderBar/LeftGroup/GemCurrency" unique_id=638150722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_currency_pill")
+
+[node name="Icon" type="TextureRect" parent="HeaderPreview/HeaderBar/LeftGroup/GemCurrency" unique_id=865678539]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 57.0
+offset_bottom = 52.0
+texture = ExtResource("4_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HeaderPreview/HeaderBar/LeftGroup/GemCurrency" unique_id=420093915]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 17.0
+offset_right = 172.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "2,680"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plus" type="TextureRect" parent="HeaderPreview/HeaderBar/LeftGroup/GemCurrency" unique_id=1477743227]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 16.0
+offset_right = 206.0
+offset_bottom = 46.0
+texture = ExtResource("6_plus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightGroup" type="HBoxContainer" parent="HeaderPreview/HeaderBar" unique_id=1047844415]
+custom_minimum_size = Vector2(276, 62)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -276.0
+offset_bottom = 62.0
+grow_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="MailButton" type="TextureRect" parent="HeaderPreview/HeaderBar/RightGroup" unique_id=584278463]
+custom_minimum_size = Vector2(60, 62)
+layout_mode = 2
+texture = ExtResource("7_mail")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GiftButton" type="TextureRect" parent="HeaderPreview/HeaderBar/RightGroup" unique_id=366428016]
+custom_minimum_size = Vector2(60, 62)
+layout_mode = 2
+texture = ExtResource("8_gift")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FriendsButton" type="TextureRect" parent="HeaderPreview/HeaderBar/RightGroup" unique_id=848138306]
+custom_minimum_size = Vector2(60, 62)
+layout_mode = 2
+texture = ExtResource("9_friends")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureRect" parent="HeaderPreview/HeaderBar/RightGroup" unique_id=836769334]
+custom_minimum_size = Vector2(60, 62)
+layout_mode = 2
+texture = ExtResource("10_settings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartGameButton" type="Button" parent="." unique_id=726425759]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 48)
-layout_mode = 2
-text = "Start Game"
+visible = false
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 1.0

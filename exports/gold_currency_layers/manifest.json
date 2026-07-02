@@ -1,0 +1,69 @@
+﻿{
+    "package":  "gold_currency_layers",
+    "sourceReference":  "C:/Users/lin17/AppData/Local/Temp/codex-clipboard-56c02b1a-35d0-42f1-8340-79cb18ac3279.png",
+    "sourceSize":  {
+                       "height":  78,
+                       "width":  264
+                   },
+    "transparentBackground":  true,
+    "composition":  {
+                        "backgroundOutsideRemoved":  true,
+                        "width":  264,
+                        "height":  78
+                    },
+    "layers":  [
+                   {
+                       "y":  0,
+                       "height":  78,
+                       "id":  "capsule_bg",
+                       "x":  0,
+                       "order":  1,
+                       "notes":  "Rounded capsule background only: fill, border, inner highlight. No icon/text/plus.",
+                       "type":  "rebuild",
+                       "width":  264,
+                       "file":  "layers/01_capsule_bg.png"
+                   },
+                   {
+                       "y":  17,
+                       "height":  42,
+                       "id":  "coin_icon",
+                       "x":  23,
+                       "order":  2,
+                       "notes":  "Coin icon cut as an independent transparent circular layer.",
+                       "type":  "cutout",
+                       "width":  42,
+                       "file":  "layers/02_coin_icon.png"
+                   },
+                   {
+                       "y":  18,
+                       "height":  42,
+                       "id":  "label_number",
+                       "x":  87,
+                       "order":  3,
+                       "notes":  "Number label raster cutout. In-engine text can replace this layer.",
+                       "type":  "cutout",
+                       "width":  102,
+                       "file":  "layers/03_label_number.png"
+                   },
+                   {
+                       "y":  18,
+                       "height":  42,
+                       "id":  "plus_icon",
+                       "x":  210,
+                       "order":  4,
+                       "notes":  "Plus button/icon cut as an independent transparent circular layer.",
+                       "type":  "cutout",
+                       "width":  42,
+                       "file":  "layers/04_plus_icon.png"
+                   }
+               ],
+    "nineSlice":  {
+                      "capsule_bg":  {
+                                         "left":  33,
+                                         "right":  33,
+                                         "bottom":  33,
+                                         "top":  33
+                                     }
+                  },
+    "preview":  "gold_currency_preview.png"
+}
